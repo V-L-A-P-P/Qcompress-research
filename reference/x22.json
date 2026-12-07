@@ -1,0 +1,1114 @@
+{
+  "experiment_id": "QD-X22",
+  "status": "one-time fresh-state confirmation",
+  "hypothesis": "conditional 4q-to-1q source-labelled QAE is non-inferior to storing all four qubits at the two pre-registered noisy-memory conditions, with a smaller storage footprint",
+  "source_families": [
+    "ring",
+    "star",
+    "brickwork",
+    "alternating_cz"
+  ],
+  "frozen_inputs": {
+    "source_sha256": "787ea3e3ab9c51b608eaf03b3ef282fc416964f703350f5ed15cffb2cdf7579a",
+    "confirm_sha256": "836ca0db7ce58aa38c3f170455c058e55011cdc55777abdd07f9991142ea2605",
+    "calibration_sha256": "6ec0a20dcec54f5d866758a5d6a814cc3c6b1d2a304a3ea7210b4bf2b7e85383",
+    "train_result_sha256": "07d3c576a48efb4fda47ddde9261fd0dd8333c5304aaf818d1c3698d78adc4e0",
+    "models": [
+      {
+        "file": "ring_seed927.npy",
+        "sha256": "446c8728564c7c541607b7ccbf33d728c4f03af6bf6fadbe986c35ccfd9398ec",
+        "bytes": 256
+      },
+      {
+        "file": "star_seed911.npy",
+        "sha256": "978597b00cb3b292f0c6b2e2bb6d8d1b2e3b02621a38329c716ec0fada19bd3f",
+        "bytes": 256
+      },
+      {
+        "file": "brickwork_seed911.npy",
+        "sha256": "5e6085d0a58f9acd9770877967144274c9ea6f728613b8d74cf9d984bfbd1d46",
+        "bytes": 320
+      },
+      {
+        "file": "alternating_cz_seed923.npy",
+        "sha256": "f75d27544db337e0c4f370a822fdebdda06f8f975240f6d8cdcf1b81951ad323",
+        "bytes": 320
+      }
+    ],
+    "model_bank_bytes": 1152,
+    "model_bank_parameters": 80
+  },
+  "new_state_seeds": [
+    30101,
+    30102,
+    30103,
+    30104
+  ],
+  "new_states_per_family": 256,
+  "new_states_sha256": "ef6641a57141bd2bbd3f3f3dde4ace148fb78f14f6cd2e964319372f17195b67",
+  "label_confusion": [
+    [
+      0.9947276822044585,
+      0.0008567733155415999,
+      0.0024358316355416,
+      0.0019797128444584
+    ],
+    [
+      0.00081668696125656,
+      0.9945978698787434,
+      0.00173996607874344,
+      0.0028454770812565604
+    ],
+    [
+      0.00154604340558216,
+      0.0016802103144178402,
+      0.9939584597944179,
+      0.00281528648558216
+    ],
+    [
+      0.0027602218436802396,
+      0.00378405315631976,
+      0.00277465511631976,
+      0.9906810698836802
+    ]
+  ],
+  "calibration_states_charged": 12,
+  "protected_label_bits_per_state": 6,
+  "native_gate_counts": [
+    {
+      "family": "ring",
+      "model_seed": 927,
+      "parameters": 16,
+      "encode_1q": 16,
+      "encode_2q": 4,
+      "encode_depth": 8,
+      "decode_1q": 16,
+      "decode_2q": 4,
+      "decode_depth": 8
+    },
+    {
+      "family": "star",
+      "model_seed": 911,
+      "parameters": 16,
+      "encode_1q": 16,
+      "encode_2q": 3,
+      "encode_depth": 7,
+      "decode_1q": 16,
+      "decode_2q": 3,
+      "decode_depth": 7
+    },
+    {
+      "family": "brickwork",
+      "model_seed": 911,
+      "parameters": 24,
+      "encode_1q": 24,
+      "encode_2q": 3,
+      "encode_depth": 8,
+      "decode_1q": 24,
+      "decode_2q": 3,
+      "decode_depth": 8
+    },
+    {
+      "family": "alternating_cz",
+      "model_seed": 923,
+      "parameters": 24,
+      "encode_1q": 24,
+      "encode_2q": 4,
+      "encode_depth": 8,
+      "decode_1q": 24,
+      "decode_2q": 4,
+      "decode_depth": 8
+    }
+  ],
+  "noise_grid": {
+    "lambda_mem": [
+      0.0,
+      0.001,
+      0.005,
+      0.01,
+      0.025
+    ],
+    "lambda_1q": 0.0001,
+    "lambda_2q": [
+      0.0,
+      0.0001,
+      0.0005,
+      0.001
+    ],
+    "conditional_gates_noisy": true,
+    "raw_memory_encode_decode_gates": 0
+  },
+  "rows": [
+    {
+      "lambda_mem": 0.0,
+      "lambda_1q": 0.0001,
+      "lambda_2q": 0.0,
+      "conditional_mean": 0.992585319154208,
+      "conditional_worst_family": 0.9897014032159834,
+      "conditional_by_family": [
+        0.994002737554079,
+        0.9937067959889345,
+        0.9929303398578351,
+        0.9897014032159834
+      ],
+      "raw4q_mean": 1.0000000000000004,
+      "raw4q_worst_family": 1.0,
+      "raw4q_by_family": [
+        1.0000000000000004,
+        1.0,
+        1.0000000000000009,
+        1.0
+      ],
+      "paired_delta_mean": -0.007414680845792335,
+      "paired_delta_by_family": [
+        -0.005997262445921442,
+        -0.006293204011065482,
+        -0.007069660142165806,
+        -0.010298596784016612
+      ],
+      "paired_bootstrap": {
+        "ci95": [
+          -0.007428687725121312,
+          -0.00740082309280369
+        ],
+        "lower_simultaneous_primary": -0.007428687725121312,
+        "bootstrap_reps": 10000,
+        "seed": 122200
+      },
+      "ideal3q_span_mean": 1.0,
+      "ideal3q_span_worst_family": 0.9999999999999997,
+      "stored_qubits": {
+        "conditional": 1,
+        "raw": 4,
+        "ideal_span_reference": 3
+      }
+    },
+    {
+      "lambda_mem": 0.0,
+      "lambda_1q": 0.0001,
+      "lambda_2q": 0.0001,
+      "conditional_mean": 0.9919988443104376,
+      "conditional_worst_family": 0.9890558086939656,
+      "conditional_by_family": [
+        0.9932552590042045,
+        0.9931950731592365,
+        0.9924892363843438,
+        0.9890558086939656
+      ],
+      "raw4q_mean": 1.0000000000000004,
+      "raw4q_worst_family": 1.0,
+      "raw4q_by_family": [
+        1.0000000000000004,
+        1.0,
+        1.0000000000000009,
+        1.0
+      ],
+      "paired_delta_mean": -0.008001155689562662,
+      "paired_delta_by_family": [
+        -0.006744740995795808,
+        -0.006804926840763455,
+        -0.007510763615657059,
+        -0.010944191306034325
+      ],
+      "paired_bootstrap": {
+        "ci95": [
+          -0.008016260351949116,
+          -0.007985724234391875
+        ],
+        "lower_simultaneous_primary": -0.008016260351949116,
+        "bootstrap_reps": 10000,
+        "seed": 122201
+      },
+      "ideal3q_span_mean": 1.0,
+      "ideal3q_span_worst_family": 0.9999999999999997,
+      "stored_qubits": {
+        "conditional": 1,
+        "raw": 4,
+        "ideal_span_reference": 3
+      }
+    },
+    {
+      "lambda_mem": 0.0,
+      "lambda_1q": 0.0001,
+      "lambda_2q": 0.0005,
+      "conditional_mean": 0.989656829165182,
+      "conditional_worst_family": 0.9864777820043237,
+      "conditional_by_family": [
+        0.9902715733435089,
+        0.9911511476864849,
+        0.9907268136264105,
+        0.9864777820043237
+      ],
+      "raw4q_mean": 1.0000000000000004,
+      "raw4q_worst_family": 1.0,
+      "raw4q_by_family": [
+        1.0000000000000004,
+        1.0,
+        1.0000000000000009,
+        1.0
+      ],
+      "paired_delta_mean": -0.010343170834818269,
+      "paired_delta_by_family": [
+        -0.009728426656491488,
+        -0.008848852313515045,
+        -0.009273186373590338,
+        -0.013522217995676208
+      ],
+      "paired_bootstrap": {
+        "ci95": [
+          -0.010367216946190024,
+          -0.010319377104533829
+        ],
+        "lower_simultaneous_primary": -0.010367216946190024,
+        "bootstrap_reps": 10000,
+        "seed": 122202
+      },
+      "ideal3q_span_mean": 1.0,
+      "ideal3q_span_worst_family": 0.9999999999999997,
+      "stored_qubits": {
+        "conditional": 1,
+        "raw": 4,
+        "ideal_span_reference": 3
+      }
+    },
+    {
+      "lambda_mem": 0.0,
+      "lambda_1q": 0.0001,
+      "lambda_2q": 0.001,
+      "conditional_mean": 0.9867380299293567,
+      "conditional_worst_family": 0.9832650184381417,
+      "conditional_by_family": [
+        0.9865559407624624,
+        0.9886029014877301,
+        0.9885282590290918,
+        0.9832650184381417
+      ],
+      "raw4q_mean": 1.0000000000000004,
+      "raw4q_worst_family": 1.0,
+      "raw4q_by_family": [
+        1.0000000000000004,
+        1.0,
+        1.0000000000000009,
+        1.0
+      ],
+      "paired_delta_mean": -0.01326197007064375,
+      "paired_delta_by_family": [
+        -0.013444059237537952,
+        -0.011397098512269808,
+        -0.011471740970909063,
+        -0.016734981561858174
+      ],
+      "paired_bootstrap": {
+        "ci95": [
+          -0.01329798541407867,
+          -0.01322489527610405
+        ],
+        "lower_simultaneous_primary": -0.01329798541407867,
+        "bootstrap_reps": 10000,
+        "seed": 122203
+      },
+      "ideal3q_span_mean": 1.0,
+      "ideal3q_span_worst_family": 0.9999999999999997,
+      "stored_qubits": {
+        "conditional": 1,
+        "raw": 4,
+        "ideal_span_reference": 3
+      }
+    },
+    {
+      "lambda_mem": 0.001,
+      "lambda_1q": 0.0001,
+      "lambda_2q": 0.0,
+      "conditional_mean": 0.9920895683680796,
+      "conditional_worst_family": 0.989207194121922,
+      "conditional_by_family": [
+        0.9935062052888199,
+        0.9932103670169544,
+        0.9924345070446221,
+        0.989207194121922
+      ],
+      "raw4q_mean": 0.9973894240969908,
+      "raw4q_worst_family": 0.9971607451623099,
+      "raw4q_by_family": [
+        0.9971607451623099,
+        0.997549400191071,
+        0.9975513607204596,
+        0.9972961903141228
+      ],
+      "paired_delta_mean": -0.005299855728911165,
+      "paired_delta_by_family": [
+        -0.0036545398734899293,
+        -0.004339033174116629,
+        -0.0051168536758373715,
+        -0.00808899619220073
+      ],
+      "paired_bootstrap": {
+        "ci95": [
+          -0.005311777030045463,
+          -0.005287659004112331
+        ],
+        "lower_simultaneous_primary": -0.005311777030045463,
+        "bootstrap_reps": 10000,
+        "seed": 122210
+      },
+      "ideal3q_span_mean": 0.9982759315455887,
+      "ideal3q_span_worst_family": 0.9979929014514142,
+      "stored_qubits": {
+        "conditional": 1,
+        "raw": 4,
+        "ideal_span_reference": 3
+      }
+    },
+    {
+      "lambda_mem": 0.001,
+      "lambda_1q": 0.0001,
+      "lambda_2q": 0.0001,
+      "conditional_mean": 0.9915034935251175,
+      "conditional_worst_family": 0.9885620178926988,
+      "conditional_by_family": [
+        0.9927592357506332,
+        0.9926990264001745,
+        0.9919936940569636,
+        0.9885620178926988
+      ],
+      "raw4q_mean": 0.9973894240969908,
+      "raw4q_worst_family": 0.9971607451623099,
+      "raw4q_by_family": [
+        0.9971607451623099,
+        0.997549400191071,
+        0.9975513607204596,
+        0.9972961903141228
+      ],
+      "paired_delta_mean": -0.0058859305718732815,
+      "paired_delta_by_family": [
+        -0.0044015094116765865,
+        -0.004850373790896596,
+        -0.00555766666349606,
+        -0.008734172421423884
+      ],
+      "paired_bootstrap": {
+        "ci95": [
+          -0.005897433533234025,
+          -0.005874358525919385
+        ],
+        "lower_simultaneous_primary": -0.005897433533234025,
+        "bootstrap_reps": 10000,
+        "seed": 122211
+      },
+      "ideal3q_span_mean": 0.9982759315455887,
+      "ideal3q_span_worst_family": 0.9979929014514142,
+      "stored_qubits": {
+        "conditional": 1,
+        "raw": 4,
+        "ideal_span_reference": 3
+      }
+    },
+    {
+      "lambda_mem": 0.001,
+      "lambda_1q": 0.0001,
+      "lambda_2q": 0.0005,
+      "conditional_mean": 0.9891630752513836,
+      "conditional_worst_family": 0.9859856611051396,
+      "conditional_by_family": [
+        0.989777581055646,
+        0.9906566271457786,
+        0.9902324316989704,
+        0.9859856611051396
+      ],
+      "raw4q_mean": 0.9973894240969908,
+      "raw4q_worst_family": 0.9971607451623099,
+      "raw4q_by_family": [
+        0.9971607451623099,
+        0.997549400191071,
+        0.9975513607204596,
+        0.9972961903141228
+      ],
+      "paired_delta_mean": -0.008226348845607126,
+      "paired_delta_by_family": [
+        -0.007383164106663901,
+        -0.006892773045292459,
+        -0.007318929021489111,
+        -0.011310529208983032
+      ],
+      "paired_bootstrap": {
+        "ci95": [
+          -0.008243568704819007,
+          -0.008209307114605813
+        ],
+        "lower_simultaneous_primary": -0.008243568704819007,
+        "bootstrap_reps": 10000,
+        "seed": 122212
+      },
+      "ideal3q_span_mean": 0.9982759315455887,
+      "ideal3q_span_worst_family": 0.9979929014514142,
+      "stored_qubits": {
+        "conditional": 1,
+        "raw": 4,
+        "ideal_span_reference": 3
+      }
+    },
+    {
+      "lambda_mem": 0.001,
+      "lambda_1q": 0.0001,
+      "lambda_2q": 0.001,
+      "conditional_mean": 0.9862462650763725,
+      "conditional_worst_family": 0.982774977578563,
+      "conditional_by_family": [
+        0.9860644757855841,
+        0.9881102828069934,
+        0.9880353241343492,
+        0.982774977578563
+      ],
+      "raw4q_mean": 0.9973894240969908,
+      "raw4q_worst_family": 0.9971607451623099,
+      "raw4q_by_family": [
+        0.9971607451623099,
+        0.997549400191071,
+        0.9975513607204596,
+        0.9972961903141228
+      ],
+      "paired_delta_mean": -0.011143159020618371,
+      "paired_delta_by_family": [
+        -0.011096269376725816,
+        -0.00943911738407769,
+        -0.009516036586110228,
+        -0.014521212735559752
+      ],
+      "paired_bootstrap": {
+        "ci95": [
+          -0.011172716966208952,
+          -0.011113705180242362
+        ],
+        "lower_simultaneous_primary": -0.011172716966208952,
+        "bootstrap_reps": 10000,
+        "seed": 122213
+      },
+      "ideal3q_span_mean": 0.9982759315455887,
+      "ideal3q_span_worst_family": 0.9979929014514142,
+      "stored_qubits": {
+        "conditional": 1,
+        "raw": 4,
+        "ideal_span_reference": 3
+      }
+    },
+    {
+      "lambda_mem": 0.005,
+      "lambda_1q": 0.0001,
+      "lambda_2q": 0.0,
+      "conditional_mean": 0.9901065652235665,
+      "conditional_worst_family": 0.9872303577456769,
+      "conditional_by_family": [
+        0.9915200762277838,
+        0.9912246511290347,
+        0.9904511757917707,
+        0.9872303577456769
+      ],
+      "raw4q_mean": 0.9870015983883009,
+      "raw4q_worst_family": 0.9858672629284392,
+      "raw4q_by_family": [
+        0.9858672629284392,
+        0.9877953062891888,
+        0.9878047176667718,
+        0.986539106668804
+      ],
+      "paired_delta_mean": 0.003104966835265678,
+      "paired_delta_by_family": [
+        0.005652813299344665,
+        0.0034293448398459983,
+        0.0026464581249989573,
+        0.000691251076873092
+      ],
+      "paired_bootstrap": {
+        "ci95": [
+          0.0030639567013378195,
+          0.0031455246593149835
+        ],
+        "lower_simultaneous_primary": 0.0030639567013378195,
+        "bootstrap_reps": 10000,
+        "seed": 122220
+      },
+      "ideal3q_span_mean": 0.9914013838971092,
+      "ideal3q_span_worst_family": 0.9899947200729851,
+      "stored_qubits": {
+        "conditional": 1,
+        "raw": 4,
+        "ideal_span_reference": 3
+      }
+    },
+    {
+      "lambda_mem": 0.005,
+      "lambda_1q": 0.0001,
+      "lambda_2q": 0.0001,
+      "conditional_mean": 0.9895220903838372,
+      "conditional_worst_family": 0.9865868546876321,
+      "conditional_by_family": [
+        0.9907751427363478,
+        0.9907148393639267,
+        0.9900115247474424,
+        0.9865868546876321
+      ],
+      "raw4q_mean": 0.9870015983883009,
+      "raw4q_worst_family": 0.9858672629284392,
+      "raw4q_by_family": [
+        0.9858672629284392,
+        0.9877953062891888,
+        0.9878047176667718,
+        0.986539106668804
+      ],
+      "paired_delta_mean": 0.0025204919955363536,
+      "paired_delta_by_family": [
+        0.004907879807908659,
+        0.0029195330747380163,
+        0.0022068070806705487,
+        4.7748018828189676e-05
+      ],
+      "paired_bootstrap": {
+        "ci95": [
+          0.0024817346076157795,
+          0.002557802920506095
+        ],
+        "lower_simultaneous_primary": 0.0024817346076157795,
+        "bootstrap_reps": 10000,
+        "seed": 122221
+      },
+      "ideal3q_span_mean": 0.9914013838971092,
+      "ideal3q_span_worst_family": 0.9899947200729851,
+      "stored_qubits": {
+        "conditional": 1,
+        "raw": 4,
+        "ideal_span_reference": 3
+      }
+    },
+    {
+      "lambda_mem": 0.005,
+      "lambda_1q": 0.0001,
+      "lambda_2q": 0.0005,
+      "conditional_mean": 0.9871880595961906,
+      "conditional_worst_family": 0.9840171775084039,
+      "conditional_by_family": [
+        0.9878016119041944,
+        0.9886785449829537,
+        0.9882549039892099,
+        0.9840171775084039
+      ],
+      "raw4q_mean": 0.9870015983883009,
+      "raw4q_worst_family": 0.9858672629284392,
+      "raw4q_by_family": [
+        0.9858672629284392,
+        0.9877953062891888,
+        0.9878047176667718,
+        0.986539106668804
+      ],
+      "paired_delta_mean": 0.00018646120788956588,
+      "paired_delta_by_family": [
+        0.0019343489757550846,
+        0.0008832386937649905,
+        0.0004501863224381851,
+        -0.0025219291603999967
+      ],
+      "paired_bootstrap": {
+        "ci95": [
+          0.00015542135547689498,
+          0.0002168987340884485
+        ],
+        "lower_simultaneous_primary": 0.00015542135547689498,
+        "bootstrap_reps": 10000,
+        "seed": 122222
+      },
+      "ideal3q_span_mean": 0.9914013838971092,
+      "ideal3q_span_worst_family": 0.9899947200729851,
+      "stored_qubits": {
+        "conditional": 1,
+        "raw": 4,
+        "ideal_span_reference": 3
+      }
+    },
+    {
+      "lambda_mem": 0.005,
+      "lambda_1q": 0.0001,
+      "lambda_2q": 0.001,
+      "conditional_mean": 0.984279205664436,
+      "conditional_worst_family": 0.9808148141402482,
+      "conditional_by_family": [
+        0.9840986158780705,
+        0.9861398080840464,
+        0.9860635845553792,
+        0.9808148141402482
+      ],
+      "raw4q_mean": 0.9870015983883009,
+      "raw4q_worst_family": 0.9858672629284392,
+      "raw4q_by_family": [
+        0.9858672629284392,
+        0.9877953062891888,
+        0.9878047176667718,
+        0.986539106668804
+      ],
+      "paired_delta_mean": -0.0027223927238648107,
+      "paired_delta_by_family": [
+        -0.0017686470503687603,
+        -0.0016554982051422422,
+        -0.0017411331113925217,
+        -0.005724292528555719
+      ],
+      "paired_bootstrap": {
+        "ci95": [
+          -0.0027477121338793575,
+          -0.0026974519499097117
+        ],
+        "lower_simultaneous_primary": -0.0027477121338793575,
+        "bootstrap_reps": 10000,
+        "seed": 122223
+      },
+      "ideal3q_span_mean": 0.9914013838971092,
+      "ideal3q_span_worst_family": 0.9899947200729851,
+      "stored_qubits": {
+        "conditional": 1,
+        "raw": 4,
+        "ideal_span_reference": 3
+      }
+    },
+    {
+      "lambda_mem": 0.01,
+      "lambda_1q": 0.0001,
+      "lambda_2q": 0.0,
+      "conditional_mean": 0.9876278112929252,
+      "conditional_worst_family": 0.9847593122753708,
+      "conditional_by_family": [
+        0.9890374149014887,
+        0.9887425062691351,
+        0.9879720117257065,
+        0.9847593122753708
+      ],
+      "raw4q_mean": 0.9741388186982385,
+      "raw4q_worst_family": 0.9718926705805748,
+      "raw4q_by_family": [
+        0.9718926705805748,
+        0.975710883241867,
+        0.9757287430464417,
+        0.9732229779240702
+      ],
+      "paired_delta_mean": 0.013488992594686833,
+      "paired_delta_by_family": [
+        0.01714474432091397,
+        0.0130316230272681,
+        0.012243268679264736,
+        0.011536334351300524
+      ],
+      "paired_bootstrap": {
+        "ci95": [
+          0.013402090843434236,
+          0.013574760451968128
+        ],
+        "lower_simultaneous_primary": 0.013402090843434236,
+        "bootstrap_reps": 10000,
+        "seed": 122230
+      },
+      "ideal3q_span_mean": 0.9828569763070442,
+      "ideal3q_span_worst_family": 0.9800648014982567,
+      "stored_qubits": {
+        "conditional": 1,
+        "raw": 4,
+        "ideal_span_reference": 3
+      }
+    },
+    {
+      "lambda_mem": 0.01,
+      "lambda_1q": 0.0001,
+      "lambda_2q": 0.0001,
+      "conditional_mean": 0.9870453364572369,
+      "conditional_worst_family": 0.9841179006812986,
+      "conditional_by_family": [
+        0.9882950264684912,
+        0.988234605568617,
+        0.987533813110541,
+        0.9841179006812986
+      ],
+      "raw4q_mean": 0.9741388186982385,
+      "raw4q_worst_family": 0.9718926705805748,
+      "raw4q_by_family": [
+        0.9718926705805748,
+        0.975710883241867,
+        0.9757287430464417,
+        0.9732229779240702
+      ],
+      "paired_delta_mean": 0.012906517758998516,
+      "paired_delta_by_family": [
+        0.01640235588791641,
+        0.012523722326750043,
+        0.011805070064099197,
+        0.010894922757228413
+      ],
+      "paired_bootstrap": {
+        "ci95": [
+          0.012823187208234022,
+          0.012989897845475096
+        ],
+        "lower_simultaneous_primary": 0.012823187208234022,
+        "bootstrap_reps": 10000,
+        "seed": 122231
+      },
+      "ideal3q_span_mean": 0.9828569763070442,
+      "ideal3q_span_worst_family": 0.9800648014982567,
+      "stored_qubits": {
+        "conditional": 1,
+        "raw": 4,
+        "ideal_span_reference": 3
+      }
+    },
+    {
+      "lambda_mem": 0.01,
+      "lambda_1q": 0.0001,
+      "lambda_2q": 0.0005,
+      "conditional_mean": 0.984719290027199,
+      "conditional_worst_family": 0.9815565730124842,
+      "conditional_by_family": [
+        0.9853316504648797,
+        0.9862059422794226,
+        0.9857829943520096,
+        0.9815565730124842
+      ],
+      "raw4q_mean": 0.9741388186982385,
+      "raw4q_worst_family": 0.9718926705805748,
+      "raw4q_by_family": [
+        0.9718926705805748,
+        0.975710883241867,
+        0.9757287430464417,
+        0.9732229779240702
+      ],
+      "paired_delta_mean": 0.010580471328960579,
+      "paired_delta_by_family": [
+        0.013438979884304963,
+        0.010495059037555609,
+        0.010054251305567797,
+        0.008333595088413949
+      ],
+      "paired_bootstrap": {
+        "ci95": [
+          0.010504310507992375,
+          0.010654423774283333
+        ],
+        "lower_simultaneous_primary": 0.010504310507992375,
+        "bootstrap_reps": 10000,
+        "seed": 122232
+      },
+      "ideal3q_span_mean": 0.9828569763070442,
+      "ideal3q_span_worst_family": 0.9800648014982567,
+      "stored_qubits": {
+        "conditional": 1,
+        "raw": 4,
+        "ideal_span_reference": 3
+      }
+    },
+    {
+      "lambda_mem": 0.01,
+      "lambda_1q": 0.0001,
+      "lambda_2q": 0.001,
+      "conditional_mean": 0.9818203813995157,
+      "conditional_worst_family": 0.9783646098423546,
+      "conditional_by_family": [
+        0.9816412909936785,
+        0.9836767146803629,
+        0.9835989100816668,
+        0.9783646098423546
+      ],
+      "raw4q_mean": 0.9741388186982385,
+      "raw4q_worst_family": 0.9718926705805748,
+      "raw4q_by_family": [
+        0.9718926705805748,
+        0.975710883241867,
+        0.9757287430464417,
+        0.9732229779240702
+      ],
+      "paired_delta_mean": 0.0076815627012772544,
+      "paired_delta_by_family": [
+        0.009748620413103683,
+        0.007965831438495854,
+        0.007870167035225055,
+        0.005141631918284426
+      ],
+      "paired_bootstrap": {
+        "ci95": [
+          0.0076166660247078515,
+          0.0077453470563437305
+        ],
+        "lower_simultaneous_primary": 0.0076166660247078515,
+        "bootstrap_reps": 10000,
+        "seed": 122233
+      },
+      "ideal3q_span_mean": 0.9828569763070442,
+      "ideal3q_span_worst_family": 0.9800648014982567,
+      "stored_qubits": {
+        "conditional": 1,
+        "raw": 4,
+        "ideal_span_reference": 3
+      }
+    },
+    {
+      "lambda_mem": 0.025,
+      "lambda_1q": 0.0001,
+      "lambda_2q": 0.0,
+      "conditional_mean": 0.9801915495010012,
+      "conditional_worst_family": 0.9773461758644519,
+      "conditional_by_family": [
+        0.9815894309226034,
+        0.981296071689436,
+        0.9805345195275136,
+        0.9773461758644519
+      ],
+      "raw4q_mean": 0.9363547036160695,
+      "raw4q_worst_family": 0.9309061767978278,
+      "raw4q_by_family": [
+        0.9309061767978278,
+        0.9401710613771384,
+        0.9402087395380843,
+        0.9341328367512278
+      ],
+      "paired_delta_mean": 0.04383684588493162,
+      "paired_delta_by_family": [
+        0.05068325412477552,
+        0.04112501031229756,
+        0.04032577998942927,
+        0.043213339113224135
+      ],
+      "paired_bootstrap": {
+        "ci95": [
+          0.043616151334765915,
+          0.044054237785102736
+        ],
+        "lower_simultaneous_primary": 0.043616151334765915,
+        "bootstrap_reps": 10000,
+        "seed": 122240
+      },
+      "ideal3q_span_mean": 0.9575472227789852,
+      "ideal3q_span_worst_family": 0.9507243690962139,
+      "stored_qubits": {
+        "conditional": 1,
+        "raw": 4,
+        "ideal_span_reference": 3
+      }
+    },
+    {
+      "lambda_mem": 0.025,
+      "lambda_1q": 0.0001,
+      "lambda_2q": 0.0001,
+      "conditional_mean": 0.9796150746774359,
+      "conditional_worst_family": 0.9767110386622982,
+      "conditional_by_family": [
+        0.980854677664921,
+        0.9807939041826879,
+        0.9801006781998367,
+        0.9767110386622982
+      ],
+      "raw4q_mean": 0.9363547036160695,
+      "raw4q_worst_family": 0.9309061767978278,
+      "raw4q_by_family": [
+        0.9309061767978278,
+        0.9401710613771384,
+        0.9402087395380843,
+        0.9341328367512278
+      ],
+      "paired_delta_mean": 0.04326037106136634,
+      "paired_delta_by_family": [
+        0.04994850086709315,
+        0.040622842805549356,
+        0.0398919386617524,
+        0.042578201911070465
+      ],
+      "paired_bootstrap": {
+        "ci95": [
+          0.04303909584973943,
+          0.0434729073050729
+        ],
+        "lower_simultaneous_primary": 0.04303909584973943,
+        "bootstrap_reps": 10000,
+        "seed": 122241
+      },
+      "ideal3q_span_mean": 0.9575472227789852,
+      "ideal3q_span_worst_family": 0.9507243690962139,
+      "stored_qubits": {
+        "conditional": 1,
+        "raw": 4,
+        "ideal_span_reference": 3
+      }
+    },
+    {
+      "lambda_mem": 0.025,
+      "lambda_1q": 0.0001,
+      "lambda_2q": 0.0005,
+      "conditional_mean": 0.9773129813202244,
+      "conditional_worst_family": 0.9741747595247248,
+      "conditional_by_family": [
+        0.9779217661469359,
+        0.9787881341688291,
+        0.9783672654404081,
+        0.9741747595247248
+      ],
+      "raw4q_mean": 0.9363547036160695,
+      "raw4q_worst_family": 0.9309061767978278,
+      "raw4q_by_family": [
+        0.9309061767978278,
+        0.9401710613771384,
+        0.9402087395380843,
+        0.9341328367512278
+      ],
+      "paired_delta_mean": 0.04095827770415493,
+      "paired_delta_by_family": [
+        0.04701558934910815,
+        0.03861707279169076,
+        0.03815852590232374,
+        0.040041922773497086
+      ],
+      "paired_bootstrap": {
+        "ci95": [
+          0.040750115184663885,
+          0.041166307215484074
+        ],
+        "lower_simultaneous_primary": 0.040750115184663885,
+        "bootstrap_reps": 10000,
+        "seed": 122242
+      },
+      "ideal3q_span_mean": 0.9575472227789852,
+      "ideal3q_span_worst_family": 0.9507243690962139,
+      "stored_qubits": {
+        "conditional": 1,
+        "raw": 4,
+        "ideal_span_reference": 3
+      }
+    },
+    {
+      "lambda_mem": 0.025,
+      "lambda_1q": 0.0001,
+      "lambda_2q": 0.001,
+      "conditional_mean": 0.9744439086047543,
+      "conditional_worst_family": 0.971013996948674,
+      "conditional_by_family": [
+        0.9742693163405023,
+        0.9762874344693118,
+        0.9762048866605293,
+        0.971013996948674
+      ],
+      "raw4q_mean": 0.9363547036160695,
+      "raw4q_worst_family": 0.9309061767978278,
+      "raw4q_by_family": [
+        0.9309061767978278,
+        0.9401710613771384,
+        0.9402087395380843,
+        0.9341328367512278
+      ],
+      "paired_delta_mean": 0.03808920498868479,
+      "paired_delta_by_family": [
+        0.043363139542674484,
+        0.036116373092173366,
+        0.03599614712244503,
+        0.036881160197446264
+      ],
+      "paired_bootstrap": {
+        "ci95": [
+          0.03789368482676974,
+          0.03828036481116201
+        ],
+        "lower_simultaneous_primary": 0.03789368482676974,
+        "bootstrap_reps": 10000,
+        "seed": 122243
+      },
+      "ideal3q_span_mean": 0.9575472227789852,
+      "ideal3q_span_worst_family": 0.9507243690962139,
+      "stored_qubits": {
+        "conditional": 1,
+        "raw": 4,
+        "ideal_span_reference": 3
+      }
+    }
+  ],
+  "primary": [
+    {
+      "lambda_mem": 0.01,
+      "lambda_2q": 0.001,
+      "delta": 0.0076815627012772544,
+      "ci95": [
+        0.0076166660247078515,
+        0.0077453470563437305
+      ],
+      "simultaneous_lower": 0.0076166660247078515,
+      "conditional_worst": 0.9783646098423546,
+      "passes_resource_gate": true
+    },
+    {
+      "lambda_mem": 0.025,
+      "lambda_2q": 0.001,
+      "delta": 0.03808920498868479,
+      "ci95": [
+        0.03789368482676974,
+        0.03828036481116201
+      ],
+      "simultaneous_lower": 0.03789368482676974,
+      "conditional_worst": 0.971013996948674,
+      "passes_resource_gate": true
+    }
+  ],
+  "resource_gate_pass": true,
+  "stronger_fidelity_advantage_points": [
+    {
+      "lambda_mem": 0.01,
+      "lambda_2q": 0.001,
+      "ci_lower_positive": true
+    },
+    {
+      "lambda_mem": 0.025,
+      "lambda_2q": 0.001,
+      "ci_lower_positive": true
+    }
+  ],
+  "amortization": [
+    {
+      "stored_states": 1,
+      "conditional_model_bytes_per_state": 1152.0,
+      "calibration_states_per_state": 12.0,
+      "protected_label_bits_per_state": 6,
+      "conditional_storage_qubits_per_state": 1,
+      "raw_storage_qubits_per_state": 4,
+      "model_training_wall_s_amortized": 18.668414709041826
+    },
+    {
+      "stored_states": 16,
+      "conditional_model_bytes_per_state": 72.0,
+      "calibration_states_per_state": 0.75,
+      "protected_label_bits_per_state": 6,
+      "conditional_storage_qubits_per_state": 1,
+      "raw_storage_qubits_per_state": 4,
+      "model_training_wall_s_amortized": 1.1667759193151142
+    },
+    {
+      "stored_states": 256,
+      "conditional_model_bytes_per_state": 4.5,
+      "calibration_states_per_state": 0.046875,
+      "protected_label_bits_per_state": 6,
+      "conditional_storage_qubits_per_state": 1,
+      "raw_storage_qubits_per_state": 4,
+      "model_training_wall_s_amortized": 0.07292349495719463
+    },
+    {
+      "stored_states": 4096,
+      "conditional_model_bytes_per_state": 0.28125,
+      "calibration_states_per_state": 0.0029296875,
+      "protected_label_bits_per_state": 6,
+      "conditional_storage_qubits_per_state": 1,
+      "raw_storage_qubits_per_state": 4,
+      "model_training_wall_s_amortized": 0.004557718434824665
+    }
+  ],
+  "ideal_span_reference_is_not_primary_control": true,
+  "shots": 0,
+  "qpu": false,
+  "preflight_noiseless_fast_full_max_abs_delta": 1.2212453270876722e-15,
+  "wall_s": 73.53885945794173,
+  "cpu_s": 72.070419,
+  "peak_rss_bytes": 337936384,
+  "python": "3.12.16",
+  "numpy": "2.5.5",
+  "pennylane": "0.45.1",
+  "torch": "2.14.1",
+  "freeze_sha256": "eb2dbb0ebe2e36b6df3ec29c897123c0378cdf29fef4910a9b3a9892b34317ba",
+  "amendment_sha256": "1466d5cb1ef8e1143ae9cbd23584bc0dba04c2e160b2283dce3926e10f17c806",
+  "script_sha256": "69215e8b6e0306d09ba63014cb841b9dcbbd3d1771045ea4384893302db8ca2f"
+}

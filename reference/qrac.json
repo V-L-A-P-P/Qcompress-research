@@ -1,0 +1,341 @@
+{
+  "experiment_id": "CRA-R2",
+  "stage": "one-time confirmation",
+  "source_sha256": "a3dc2c597b9218c7ce1cd55eb77b283fd459a1d09d753063f944967dd6b9218b",
+  "source_bytes": 2417960,
+  "script_sha256": "8598ea2e0a29870bc3135971dcf49a65169eef395b531d484c5d708a0c00cea2",
+  "freeze_sha256": "96963f8adbb2e37420419899626bd4858cc5d537849c2bd7aeea50ed82a422a9",
+  "dev_sha256": "3bb2baa5a9799d21323938a0f00468fc390029d04ba00cac938f88c8c36c5496",
+  "test_rows": 3483,
+  "test_seeds": [
+    "fixed source; analytic Born expectation plus one-shot measurement noise model"
+  ],
+  "rows": [
+    {
+      "query_hufl_prior": 0.5,
+      "eta": 1.0,
+      "n": 3483,
+      "classical_expected_accuracy": 0.8402239448751077,
+      "quantum_expected_accuracy": 0.8537716774667141,
+      "delta": 0.013547732591606536,
+      "paired_block_ci95": [
+        0.005511272849830414,
+        0.019943761301413256
+      ],
+      "qubit_symbols_per_pair": 1,
+      "classical_symbols_per_pair": 1,
+      "shots_per_query": 1
+    },
+    {
+      "query_hufl_prior": 0.5,
+      "eta": 0.95,
+      "n": 3483,
+      "classical_expected_accuracy": 0.8402239448751077,
+      "quantum_expected_accuracy": 0.8360830935933784,
+      "delta": -0.004140851281729194,
+      "paired_block_ci95": [
+        -0.012490988442795305,
+        0.002265825347272097
+      ],
+      "qubit_symbols_per_pair": 1,
+      "classical_symbols_per_pair": 1,
+      "shots_per_query": 1
+    },
+    {
+      "query_hufl_prior": 0.5,
+      "eta": 0.9,
+      "n": 3483,
+      "classical_expected_accuracy": 0.8402239448751077,
+      "quantum_expected_accuracy": 0.8183945097200429,
+      "delta": -0.021829435155064802,
+      "paired_block_ci95": [
+        -0.029688209772600404,
+        -0.015416269355009341
+      ],
+      "qubit_symbols_per_pair": 1,
+      "classical_symbols_per_pair": 1,
+      "shots_per_query": 1
+    },
+    {
+      "query_hufl_prior": 0.5,
+      "eta": 0.8,
+      "n": 3483,
+      "classical_expected_accuracy": 0.8402239448751077,
+      "quantum_expected_accuracy": 0.7830173419733715,
+      "delta": -0.057206602901736264,
+      "paired_block_ci95": [
+        -0.06537438054093674,
+        -0.05069163058147274
+      ],
+      "qubit_symbols_per_pair": 1,
+      "classical_symbols_per_pair": 1,
+      "shots_per_query": 1
+    },
+    {
+      "query_hufl_prior": 0.5,
+      "eta": 0.7,
+      "n": 3483,
+      "classical_expected_accuracy": 0.8402239448751077,
+      "quantum_expected_accuracy": 0.7476401742266998,
+      "delta": -0.09258377064840771,
+      "paired_block_ci95": [
+        -0.10057830222315388,
+        -0.08609488145754299
+      ],
+      "qubit_symbols_per_pair": 1,
+      "classical_symbols_per_pair": 1,
+      "shots_per_query": 1
+    },
+    {
+      "query_hufl_prior": 0.6,
+      "eta": 1.0,
+      "n": 3483,
+      "classical_expected_accuracy": 0.8721791559000862,
+      "quantum_expected_accuracy": 0.8607777368982429,
+      "delta": -0.011401419001843228,
+      "paired_block_ci95": [
+        -0.017636361244664008,
+        -0.006311749515238558
+      ],
+      "qubit_symbols_per_pair": 1,
+      "classical_symbols_per_pair": 1,
+      "shots_per_query": 1
+    },
+    {
+      "query_hufl_prior": 0.6,
+      "eta": 0.95,
+      "n": 3483,
+      "classical_expected_accuracy": 0.8721791559000862,
+      "quantum_expected_accuracy": 0.8427388500533308,
+      "delta": -0.02944030584675532,
+      "paired_block_ci95": [
+        -0.035850708858813043,
+        -0.024222652338610474
+      ],
+      "qubit_symbols_per_pair": 1,
+      "classical_symbols_per_pair": 1,
+      "shots_per_query": 1
+    },
+    {
+      "query_hufl_prior": 0.6,
+      "eta": 0.9,
+      "n": 3483,
+      "classical_expected_accuracy": 0.8721791559000862,
+      "quantum_expected_accuracy": 0.8246999632084185,
+      "delta": -0.04747919269166748,
+      "paired_block_ci95": [
+        -0.053685573744628505,
+        -0.04234517303635578
+      ],
+      "qubit_symbols_per_pair": 1,
+      "classical_symbols_per_pair": 1,
+      "shots_per_query": 1
+    },
+    {
+      "query_hufl_prior": 0.6,
+      "eta": 0.8,
+      "n": 3483,
+      "classical_expected_accuracy": 0.8721791559000862,
+      "quantum_expected_accuracy": 0.7886221895185943,
+      "delta": -0.08355696638149177,
+      "paired_block_ci95": [
+        -0.08986921249814657,
+        -0.07845267251853916
+      ],
+      "qubit_symbols_per_pair": 1,
+      "classical_symbols_per_pair": 1,
+      "shots_per_query": 1
+    },
+    {
+      "query_hufl_prior": 0.6,
+      "eta": 0.7,
+      "n": 3483,
+      "classical_expected_accuracy": 0.8721791559000862,
+      "quantum_expected_accuracy": 0.75254441582877,
+      "delta": -0.1196347400713161,
+      "paired_block_ci95": [
+        -0.12595340866735072,
+        -0.11448452553116814
+      ],
+      "qubit_symbols_per_pair": 1,
+      "classical_symbols_per_pair": 1,
+      "shots_per_query": 1
+    },
+    {
+      "query_hufl_prior": 0.75,
+      "eta": 1.0,
+      "n": 3483,
+      "classical_expected_accuracy": 0.9201119724375538,
+      "quantum_expected_accuracy": 0.8955287595926271,
+      "delta": -0.024583212844926695,
+      "paired_block_ci95": [
+        -0.028532082433270836,
+        -0.021317828421331397
+      ],
+      "qubit_symbols_per_pair": 1,
+      "classical_symbols_per_pair": 1,
+      "shots_per_query": 1
+    },
+    {
+      "query_hufl_prior": 0.75,
+      "eta": 0.95,
+      "n": 3483,
+      "classical_expected_accuracy": 0.9201119724375538,
+      "quantum_expected_accuracy": 0.8757523216129959,
+      "delta": -0.04435965082455804,
+      "paired_block_ci95": [
+        -0.04826611718636691,
+        -0.04097275261432162
+      ],
+      "qubit_symbols_per_pair": 1,
+      "classical_symbols_per_pair": 1,
+      "shots_per_query": 1
+    },
+    {
+      "query_hufl_prior": 0.75,
+      "eta": 0.9,
+      "n": 3483,
+      "classical_expected_accuracy": 0.9201119724375538,
+      "quantum_expected_accuracy": 0.8559758836333646,
+      "delta": -0.06413608880418935,
+      "paired_block_ci95": [
+        -0.06815586634209521,
+        -0.06083561612917166
+      ],
+      "qubit_symbols_per_pair": 1,
+      "classical_symbols_per_pair": 1,
+      "shots_per_query": 1
+    },
+    {
+      "query_hufl_prior": 0.75,
+      "eta": 0.8,
+      "n": 3483,
+      "classical_expected_accuracy": 0.9201119724375538,
+      "quantum_expected_accuracy": 0.8164230076741017,
+      "delta": -0.10368896476345209,
+      "paired_block_ci95": [
+        -0.10759815702055418,
+        -0.1003835991754051
+      ],
+      "qubit_symbols_per_pair": 1,
+      "classical_symbols_per_pair": 1,
+      "shots_per_query": 1
+    },
+    {
+      "query_hufl_prior": 0.75,
+      "eta": 0.7,
+      "n": 3483,
+      "classical_expected_accuracy": 0.9201119724375538,
+      "quantum_expected_accuracy": 0.7768701317148388,
+      "delta": -0.14324184072271492,
+      "paired_block_ci95": [
+        -0.14720761311912445,
+        -0.13997459849871224
+      ],
+      "qubit_symbols_per_pair": 1,
+      "classical_symbols_per_pair": 1,
+      "shots_per_query": 1
+    },
+    {
+      "query_hufl_prior": 0.9,
+      "eta": 1.0,
+      "n": 3483,
+      "classical_expected_accuracy": 0.9680447889750217,
+      "quantum_expected_accuracy": 0.9530488000722812,
+      "delta": -0.014995988902740013,
+      "paired_block_ci95": [
+        -0.016812491107373165,
+        -0.013157244209113976
+      ],
+      "qubit_symbols_per_pair": 1,
+      "classical_symbols_per_pair": 1,
+      "shots_per_query": 1
+    },
+    {
+      "query_hufl_prior": 0.9,
+      "eta": 0.95,
+      "n": 3483,
+      "classical_expected_accuracy": 0.9680447889750217,
+      "quantum_expected_accuracy": 0.9303963600686673,
+      "delta": -0.037648428906354135,
+      "paired_block_ci95": [
+        -0.039441636848550544,
+        -0.03591303278343087
+      ],
+      "qubit_symbols_per_pair": 1,
+      "classical_symbols_per_pair": 1,
+      "shots_per_query": 1
+    },
+    {
+      "query_hufl_prior": 0.9,
+      "eta": 0.9,
+      "n": 3483,
+      "classical_expected_accuracy": 0.9680447889750217,
+      "quantum_expected_accuracy": 0.9077439200650534,
+      "delta": -0.06030086890996814,
+      "paired_block_ci95": [
+        -0.06205389305395572,
+        -0.05861383253167865
+      ],
+      "qubit_symbols_per_pair": 1,
+      "classical_symbols_per_pair": 1,
+      "shots_per_query": 1
+    },
+    {
+      "query_hufl_prior": 0.9,
+      "eta": 0.8,
+      "n": 3483,
+      "classical_expected_accuracy": 0.9680447889750217,
+      "quantum_expected_accuracy": 0.8624390400578253,
+      "delta": -0.10560574891719622,
+      "paired_block_ci95": [
+        -0.1072851517985757,
+        -0.10395451007538482
+      ],
+      "qubit_symbols_per_pair": 1,
+      "classical_symbols_per_pair": 1,
+      "shots_per_query": 1
+    },
+    {
+      "query_hufl_prior": 0.9,
+      "eta": 0.7,
+      "n": 3483,
+      "classical_expected_accuracy": 0.9680447889750217,
+      "quantum_expected_accuracy": 0.8171341600505972,
+      "delta": -0.1509106289244244,
+      "paired_block_ci95": [
+        -0.1525391134114845,
+        -0.1493429313717071
+      ],
+      "qubit_symbols_per_pair": 1,
+      "classical_symbols_per_pair": 1,
+      "shots_per_query": 1
+    }
+  ],
+  "primary": {
+    "query_hufl_prior": 0.5,
+    "eta": 1.0,
+    "n": 3483,
+    "classical_expected_accuracy": 0.8402239448751077,
+    "quantum_expected_accuracy": 0.8537716774667141,
+    "delta": 0.013547732591606536,
+    "paired_block_ci95": [
+      0.005511272849830414,
+      0.019943761301413256
+    ],
+    "qubit_symbols_per_pair": 1,
+    "classical_symbols_per_pair": 1,
+    "shots_per_query": 1
+  },
+  "resource_notes": {
+    "quantum": "one physical qubit prepared and consumed per pair/query",
+    "classical": "one classical bit per pair; exact reference is 2 bits",
+    "measurement": "one shot/query; analytic probabilities used for primary expected accuracy",
+    "qpu": false
+  },
+  "wall_s": 1.2879814999178052,
+  "cpu_s": 1.465268,
+  "peak_rss_bytes": 82247680,
+  "python": "3.12.16",
+  "numpy": "2.5.5"
+}

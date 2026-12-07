@@ -1,0 +1,5 @@
+# QD-X22 resource-cost amendment 1 — label is per stream
+
+Recorded after result audit and before article-claim updates. The frozen protocol states that the protected family label costs 6 classical bits **per stream**, not per state. The runner's convenience table incorrectly labeled this as 6 bits per state. This affects only the reported amortization field; no states, model selection, fidelity, confidence interval, gate count, or primary decision changes. The original `result.json` is retained unchanged. Correct per-stream amortization is in `resource_cost_audit.json` and replaces the mislabeled field in the report.
+
+For a stream of N states, the label cost is 6/N bits per state. Model-bank and calibration overheads are also amortized over N; the decoder still needs the source family information for that stream. The total model-package lower bound uses 1,152 bytes for the four saved `.npy` codebooks plus 64 bytes of basis settings and 128 bytes for the 4×4 family-confusion table, before framing and metadata.
