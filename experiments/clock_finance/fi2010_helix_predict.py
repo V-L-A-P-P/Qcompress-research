@@ -12,6 +12,9 @@ PROJECT = ROOT.parents[1]
 ARCHIVE = PROJECT / "data/external/fi2010/BenchmarkDatasets.zip"
 OUT = ROOT / "results_helix_prediction"
 ARCHIVE_SHA = "cea93692a270724fa91e8f124da641db727d757e5e0f0bb85067709e9932f664"
+if not ARCHIVE.is_file():
+    ARCHIVE = ARCHIVE.with_name("fi2010_subset.zip")
+    ARCHIVE_SHA = "a17d68de9a14879bce75db16c54d7abbcf92328492770aab0b886d83e30afabb"
 TRAIN = "BenchmarkDatasets/NoAuction/1.NoAuction_Zscore/NoAuction_Zscore_Training/Train_Dst_NoAuction_ZScore_CF_7.txt"
 TEST = "BenchmarkDatasets/NoAuction/1.NoAuction_Zscore/NoAuction_Zscore_Testing/Test_Dst_NoAuction_ZScore_CF_7.txt"
 N_FEATURES, LABEL_ROW, TEST_EVENTS = 144, 148, 55478

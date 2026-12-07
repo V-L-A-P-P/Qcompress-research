@@ -1,4 +1,4 @@
-import argparse, hashlib, json, platform, resource, time
+import argparse, hashlib, json, platform, resource, shutil, sys, time
 from pathlib import Path
 import numpy as np
 import pennylane as qml
@@ -14,6 +14,7 @@ TEST_SEEDS = (5101, 5102, 5103, 5104)
 OPT_SEEDS = (211, 223, 227, 229, 233)
 TRAIN_PER_LABEL, TEST_PER_LABEL, STEPS = 32, 1024, 300
 LEARNING_RATE, CLASSICAL_BOUND = 0.05, 2 / 3
+MODELS_FROM = None
 
 
 def ring(reverse=False):
@@ -79,7 +80,10 @@ def qnode_for(depth):
 def evaluate(theta, states):
     matrix = qml.matrix(qae_ansatz, wire_order=range(N))(theta)
     encoded = states @ matrix.T
-    return np.square(np.abs(encoded.reshape(-1, 2, DIM // 2)[:, :, 0])).sum(axis=1)
+    blocks = encoded.reshape(-1, 2, DIM // 2)
+    latent = blocks @ blocks.conj().transpose(0, 2, 1)
+    v = blocks[:, :, 0]
+    return np.einsum("ni,nij,nj->n", v.conj(), latent, v).real
 
 
 def source_contract(unitaries, train, test):
@@ -105,16 +109,26 @@ def preflight():
     loss.backward()
     grad_norm = float(theta.grad.norm())
     qnode_f = 1 - float(loss.detach())
-    matrix_f = float(evaluate(theta.detach().numpy(), train[0]).mean())
+    matrix = qml.matrix(qae_ansatz, wire_order=range(N))(theta.detach().numpy())
+    matrix_f = float(np.square(np.abs((train[0] @ matrix.T).reshape(-1, 2, 8)[:, :, 0])).sum(axis=1).mean())
     if not np.isfinite(grad_norm) or grad_norm == 0 or abs(qnode_f - matrix_f) > 1e-10:
         raise RuntimeError(f'preflight failed: grad={grad_norm}, qnode/matrix delta={abs(qnode_f - matrix_f)}')
-    record = {'experiment': 'QD-H5-preflight', 'freeze_sha256': hashlib.sha256((HERE / 'QD_H5_FREEZE.md').read_bytes()).hexdigest(), 'script_sha256': hashlib.sha256(Path(__file__).read_bytes()).hexdigest(), 'source_contract': contract, 'gradient_norm': grad_norm, 'qnode_vs_matrix_fidelity_delta': abs(qnode_f - matrix_f), 'source_params_sha256': hashlib.sha256(params.tobytes()).hexdigest()}
+    record = {'experiment': 'QD-H5-preflight', 'freeze_sha256': hashlib.sha256((HERE / 'QD_H5_FREEZE.md').read_bytes()).hexdigest(), 'script_sha256': hashlib.sha256(Path(__file__).read_bytes()).hexdigest(), 'source_contract': contract, 'gradient_norm': grad_norm, 'qnode_vs_matrix_trash_score_delta': abs(qnode_f - matrix_f), 'source_params_sha256': hashlib.sha256(params.tobytes()).hexdigest()}
     OUT.mkdir(parents=True, exist_ok=True)
     (OUT / 'preflight.json').write_text(json.dumps(record, indent=2) + '\n')
     print(json.dumps(record, indent=2))
 
 
 def fit(train_states, depth, seed, tag):
+    if MODELS_FROM is not None:
+        source = MODELS_FROM / tag
+        path = OUT / tag
+        path.mkdir(parents=True, exist_ok=False)
+        for name in ('theta.npy', 'history.json'): shutil.copy2(source / name, path / name)
+        meta = json.loads((MODELS_FROM / 'result.json').read_text())['runs'][tag].copy()
+        if hashlib.sha256((path / 'theta.npy').read_bytes()).hexdigest() != meta['theta_sha256']:
+            raise ValueError(f'model hash mismatch: {tag}')
+        return np.load(path / 'theta.npy', allow_pickle=False), meta
     circuit = qnode_for(depth)
     theta = torch.nn.Parameter(torch.tensor(np.random.default_rng(seed).normal(0, 0.1, size=(depth, N, 2)), dtype=torch.float64))
     optimizer = torch.optim.Adam([theta], lr=LEARNING_RATE)
@@ -157,7 +171,9 @@ def bootstrap_paired_difference(a, b, seed, alpha=0.05, reps=5000):
 
 
 def main():
-    parser = argparse.ArgumentParser(); parser.add_argument('--preflight', action='store_true'); args = parser.parse_args()
+    global MODELS_FROM
+    parser = argparse.ArgumentParser(); parser.add_argument('--preflight', action='store_true'); parser.add_argument('--models-from', type=Path); args = parser.parse_args()
+    MODELS_FROM = args.models_from
     if args.preflight:
         preflight(); return
     if (OUT / 'result.json').exists():
@@ -169,7 +185,7 @@ def main():
     np.savez_compressed(OUT / 'data.npz', source_params=source_params, source_unitaries=unitaries, train=train, test=test, source_seeds=SOURCE_SEEDS, train_seeds=TRAIN_SEEDS, test_seeds=TEST_SEEDS)
     frozen_hash = hashlib.sha256((HERE / 'QD_H5_FREEZE.md').read_bytes()).hexdigest()
     script_hash = hashlib.sha256(Path(__file__).read_bytes()).hexdigest()
-    result = {'experiment': 'QD-H5', 'freeze_sha256': frozen_hash, 'script_sha256': script_hash, 'data_sha256': data_hash, 'source_contract': contract, 'seeds': {'source': SOURCE_SEEDS, 'train': TRAIN_SEEDS, 'test': TEST_SEEDS, 'optimizer': OPT_SEEDS}, 'design': {'n': N, 'k': K, 'labels': LABELS, 'label_bits': 2, 'train_per_label': TRAIN_PER_LABEL, 'test_per_label': TEST_PER_LABEL, 'steps': STEPS, 'learning_rate': LEARNING_RATE, 'classical_bound': CLASSICAL_BOUND}, 'runs': {}, 'train_state_circuit_examples_per_arm_seed': 4 * TRAIN_PER_LABEL * STEPS, 'train_qnode_steps_total': len(OPT_SEEDS) * STEPS * (LABELS + 2)}
+    result = {'experiment': 'QD-H5', 'metric': 'reconstruction fidelity after trace-reset-inverse', 'models_from': str(MODELS_FROM) if MODELS_FROM else None, 'freeze_sha256': frozen_hash, 'script_sha256': script_hash, 'data_sha256': data_hash, 'source_contract': contract, 'seeds': {'source': SOURCE_SEEDS, 'train': TRAIN_SEEDS, 'test': TEST_SEEDS, 'optimizer': OPT_SEEDS}, 'design': {'n': N, 'k': K, 'labels': LABELS, 'label_bits': 2, 'train_per_label': TRAIN_PER_LABEL, 'test_per_label': TEST_PER_LABEL, 'steps': STEPS, 'learning_rate': LEARNING_RATE, 'classical_bound': CLASSICAL_BOUND}, 'runs': {}, 'train_state_circuit_examples_per_arm_seed': 4 * TRAIN_PER_LABEL * STEPS, 'train_qnode_steps_total': len(OPT_SEEDS) * STEPS * (LABELS + 2)}
     conditional = np.empty((len(OPT_SEEDS), LABELS, TEST_PER_LABEL)); global_d2 = np.empty_like(conditional); global_d8 = np.empty_like(conditional)
     all_train = train.reshape(-1, DIM)
     for si, seed in enumerate(OPT_SEEDS):
@@ -202,7 +218,7 @@ def main():
     result['model_storage'] = {'by_optimizer_seed': bank_bytes, 'scope': 'theta arrays only; excludes shared circuit implementation, runtime, training data, and any finite-rate archive'}
     result['evaluation_state_circuit_examples'] = int(len(OPT_SEEDS) * LABELS * TEST_PER_LABEL * 3)
     result['wall_s'] = time.perf_counter() - start_all
-    result['peak_rss_bytes'] = int(resource.getrusage(resource.RUSAGE_SELF).ru_maxrss)
+    result['peak_rss_bytes'] = int(resource.getrusage(resource.RUSAGE_SELF).ru_maxrss) * (1 if sys.platform == 'darwin' else 1024)
     result['environment'] = {'python': platform.python_version(), 'numpy': np.__version__, 'torch': torch.__version__, 'pennylane': qml.__version__, 'platform': platform.platform()}
     np.savez_compressed(OUT / 'fidelities.npz', conditional=conditional, global_d2=global_d2, global_d8=global_d8)
     (OUT / 'result.json').write_text(json.dumps(result, indent=2) + '\n')

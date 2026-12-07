@@ -276,7 +276,7 @@ def run():
         shot_summary[str(shots)] = {"q2_mean_macro_f1": float(q2_scores.mean()), "q3_mean_macro_f1": float(q3_scores.mean()),
                                     "q3_minus_q2_mean": float(repeat_delta.mean()),
                                     "q3_beats_q2_repeats": int(np.sum(repeat_delta > 0)), "shot_repeats": SHOT_REPEATS,
-                                    "matched_mlp_analytic_mean_macro_f1_on_full_CF9": mlp_score,
+                                    "matched_mlp_analytic_mean_macro_f1_on_shot_subset": mlp_score,
                                     "q3_minus_mlp_point_difference": float(q3_scores.mean() - mlp_score),
                                     "per_seed_q3_means": {str(seed): float(q3_scores[i].mean()) for i, seed in enumerate(SEEDS)},
                                     "per_seed_q2_means": {str(seed): float(q2_scores[i].mean()) for i, seed in enumerate(SEEDS)}}

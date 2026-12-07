@@ -7,3 +7,4 @@ __pycache__/
 runs/
 data/external/fi2010/BenchmarkDatasets.zip
 data/external/fi2010/*.part
+data/external/fi2010/fi2010_subset.zip

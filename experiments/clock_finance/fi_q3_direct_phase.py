@@ -145,7 +145,6 @@ def run():
     atrain, aval = selected_angles(train_ids), selected_angles(val_ids)
     htrain = feature_map(x[train_ids], iqr)
     hval = feature_map(x[val_ids], iqr)
-    hscale = StandardScaler().fit(mi_phase[:,:0]) if False else None
     mi_h = feature_map(x[mi_ids], iqr)
     hscale = StandardScaler().fit(mi_h)
     htrain = hscale.transform(htrain).astype(np.float32)
